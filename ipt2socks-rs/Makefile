@@ -14,10 +14,10 @@ PKG_SOURCE_URL:=https://github.com/fokx/ipt2socks-rs.git
 PKG_SOURCE_VERSION:=5ec743ea93e88c5733614b6588f5eb0a25a3d5db
 PKG_MIRROR_HASH:=fc13557af0aed05c953a5165ad17d35dc0071228ad6df72703151c1ebd0ddb01
 
-PKG_BUILD_DEPENDS:=rust/host
 
 include $(INCLUDE_DIR)/package.mk
-include $(TOPDIR)/feeds/packages/lang/rust/rust-package.mk
+include $(INCLUDE_DIR)/rust-package.mk
+CARGO_PKG_ARGS := $(filter-out --offline,$(CARGO_PKG_ARGS))
 
 define Package/ipt2socks-rs
   SECTION:=net
@@ -25,7 +25,7 @@ define Package/ipt2socks-rs
   SUBMENU:=Web Servers/Proxies
   TITLE:=Convert iptables/nftables to SOCKS5
   URL:=https://github.com/fokx/ipt2socks-rs.git
-  DEPENDS:=$$(RUST_ARCH_DEPENDS)
+  DEPENDS:=$(RUST_PKG_DEPENDS)
 endef
 
 define Package/ipt2socks-rs/description

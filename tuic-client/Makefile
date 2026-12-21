@@ -18,11 +18,11 @@ PKG_MAINTAINER:=Tianling Shen <cnsztl@immortalwrt.org>
 PKG_LICENSE:=GPL-3.0-or-later
 PKG_LICENSE_FILES:=LICENSE
 
-PKG_BUILD_DEPENDS:=rust/host
 PKG_BUILD_PARALLEL:=1
 
 include $(INCLUDE_DIR)/package.mk
-include $(TOPDIR)/feeds/packages/lang/rust/rust-package.mk
+include $(INCLUDE_DIR)/rust-package.mk
+CARGO_PKG_ARGS := $(filter-out --offline,$(CARGO_PKG_ARGS))
 
 TAR_OPTIONS += --strip-components 1
 TAR_CMD=$(HOST_TAR) -C $(1) $(TAR_OPTIONS)
@@ -33,7 +33,7 @@ define Package/tuic-client
   SUBMENU:=Web Servers/Proxies
   TITLE:=TUIC proxy protocol client
   URL:=https://github.com/Itsusinn/tuic
-  DEPENDS:=@(aarch64||arm||x86_64||i686||riscv64||loongarch64)
+  DEPENDS:=$(RUST_PKG_DEPENDS) @(aarch64||arm||x86_64||i686||riscv64||loongarch64)
 endef
 
 define Package/tuic-client/description
@@ -59,7 +59,7 @@ define Build/Compile
 	( \
 		pushd $(PKG_BUILD_DIR) ; \
 		$(CARGO_PKG_CONFIG_VARS) \
-		cargo build --locked --release \
+		$(CARGO) build --locked --release \
 			-p tuic-client \
 			--target $(RUSTC_TARGET_ARCH) \
 			$(call Select/Features) ; \
