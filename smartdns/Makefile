@@ -30,15 +30,10 @@ PKG_BUILD_PARALLEL:=1
 
 # node compile is slow, so do not use it, download node manually.
 # PACKAGE_smartdns-ui:node/host
-ifneq ($(wildcard $(INCLUDE_DIR)/rust-package.mk),)
-  RUST_MK_DIR:=$(INCLUDE_DIR)
-else
-  RUST_MK_DIR:=$(TOPDIR)/feeds/packages/lang/rust
-  PKG_BUILD_DEPENDS+=PACKAGE_smartdns-ui:rust/host
-endif
 
-include $(RUST_MK_DIR)/rust-package.mk
 include $(INCLUDE_DIR)/package.mk
+include $(INCLUDE_DIR)/rust-package.mk
+CARGO_PKG_ARGS := $(filter-out --offline,$(CARGO_PKG_ARGS))
 
 MAKE_VARS += VER=$(PKG_VERSION)
 MAKE_PATH:=src
@@ -85,7 +80,7 @@ endef
 define Package/smartdns-ui
   $(Package/smartdns/default)
   TITLE:=smartdns dashboard
-  DEPENDS:=+smartdns $(RUST_ARCH_DEPENDS)
+  DEPENDS:=+smartdns $(RUST_PKG_DEPENDS)
 endef
 
 define Package/smartdns-ui/description
@@ -111,7 +106,7 @@ define Build/Compile/smartdns-webui
 endef
 
 define Build/Compile/smartdns-ui
-	cargo install --force --locked bindgen-cli
+	$(CARGO_HOST_CONFIG_VARS) $(CARGO) install --force --locked bindgen-cli
 	CARGO_BUILD_ARGS="$(if $(strip $(RUST_PKG_FEATURES)),--features "$(strip $(RUST_PKG_FEATURES))") --profile $(CARGO_PKG_PROFILE)"
 	+$(CARGO_PKG_VARS) CARGO_BUILD_ARGS="$(CARGO_BUILD_ARGS)" CC="$(TARGET_CC)" \
 	PATH="$$(PATH):$(CARGO_HOME)/bin" \

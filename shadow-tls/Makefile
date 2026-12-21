@@ -18,15 +18,10 @@ PKG_LICENSE_FILES:=LICENSE
 
 PKG_BUILD_PARALLEL:=1
 
-ifneq ($(wildcard $(INCLUDE_DIR)/rust-package.mk),)
-  RUST_MK_DIR:=$(INCLUDE_DIR)
-else
-  RUST_MK_DIR:=$(TOPDIR)/feeds/packages/lang/rust
-  PKG_BUILD_DEPENDS+=rust/host
-endif
 
 include $(INCLUDE_DIR)/package.mk
-include $(RUST_MK_DIR)/rust-package.mk
+include $(INCLUDE_DIR)/rust-package.mk
+CARGO_PKG_ARGS := $(filter-out --offline,$(CARGO_PKG_ARGS))
 
 define Package/shadow-tls
   SECTION:=net
@@ -34,7 +29,7 @@ define Package/shadow-tls
   SUBMENU:=Web Servers/Proxies
   TITLE:=A proxy to expose real tls handshake to the firewall
   URL:=https://github.com/ihciah/shadow-tls
-  DEPENDS:=@(aarch64||arm||x86_64)
+  DEPENDS:=$(RUST_PKG_DEPENDS) @(aarch64||arm||x86_64)
 endef
 
 define Package/shadow-tls/description
