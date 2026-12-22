@@ -20,9 +20,8 @@ PKG_LICENSE_FILES:=LICENSE
 
 PKG_BUILD_PARALLEL:=1
 
-PKG_BUILD_PARALLEL:=1
-
 #RUST_PKG:=dns2socks
+
 
 include $(INCLUDE_DIR)/package.mk
 ifneq ($(wildcard $(INCLUDE_DIR)/rust-package.mk),)
