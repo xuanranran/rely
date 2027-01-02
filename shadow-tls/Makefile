@@ -8,15 +8,13 @@ PKG_NAME:=shadow-tls
 PKG_VERSION:=0.2.25
 PKG_RELEASE:=1
 
-PKG_SOURCE:=$(PKG_NAME)-$(PKG_VERSION).tar.gz
-PKG_SOURCE_URL:=https://codeload.github.com/ihciah/shadow-tls/tar.gz/v$(PKG_VERSION)?
-PKG_HASH:=1d1d436734823ba0302de6e91883ed892ea710769c722a139990194ff5837224
-
 PKG_MAINTAINER:=Tianling Shen <cnsztl@immortalwrt.org>
 PKG_LICENSE:=MIT
 PKG_LICENSE_FILES:=LICENSE
 
 PKG_BUILD_PARALLEL:=1
+
+PKG_VENDOR_HASH:=1d1d436734823ba0302de6e91883ed892ea710769c722a139990194ff5837224
 
 
 include $(INCLUDE_DIR)/package.mk
@@ -37,7 +35,7 @@ define Package/shadow-tls
   SUBMENU:=Web Servers/Proxies
   TITLE:=A proxy to expose real tls handshake to the firewall
   URL:=https://github.com/ihciah/shadow-tls
-  DEPENDS:=$(RUST_PKG_DEPENDS) @(aarch64||arm||x86_64)
+  DEPENDS:=$(RUST_PKG_DEPENDS) @(aarch64||arm||x86_64) $(if $(RUST_PKG_DEPENDS),$(RUST_PKG_DEPENDS))
 endef
 
 define Package/shadow-tls/description
